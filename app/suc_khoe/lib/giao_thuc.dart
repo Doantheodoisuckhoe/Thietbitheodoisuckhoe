@@ -18,6 +18,7 @@ class SoDo {
   final int pinMv;
   final int pinPhanTram;
   final int canhBaoCho; // 0 = khong co
+  final bool pinYeu; // dong ho bao pin < 3,5 V (firmware tu 12/11/2026)
   final DateTime luc;
 
   SoDo({
@@ -28,6 +29,7 @@ class SoDo {
     required this.pinMv,
     required this.pinPhanTram,
     required this.canhBaoCho,
+    this.pinYeu = false,
     DateTime? luc,
   }) : luc = luc ?? DateTime.now();
 
@@ -44,6 +46,7 @@ class SoDo {
       pinMv: d.getUint16(6, Endian.little),
       pinPhanTram: b[8],
       canhBaoCho: b[9],
+      pinYeu: co & 16 != 0,
     );
   }
 }
@@ -121,6 +124,8 @@ List<int> lenhDatGio(DateTime luc) {
 
 /// Thoi gian sang man hinh dong ho (giay) cho nguoi dung chon. Man board v3 khong co chan BLK
 /// nen khong chinh duoc do sang, chi chinh duoc bam nut thi man sang bao lau roi tu tat.
+/// Sketch ble_suc_khoe nhan 3..120 giay, firmware 1.5 (ble_suc_khoe_huyet_ap) chi nhan 5..60:
+/// app chi cho chon trong 5..60 de dung duoc voi ca hai.
 const thoiGianSangChoChon = [5, 10, 20, 30, 60];
 const thoiGianSangMacDinh = 10;
 
@@ -129,6 +134,10 @@ List<int> lenhThoiGianSang(int giay) {
   if (giay < 5 || giay > 60) throw ArgumentError.value(giay, 'giay', 'phai tu 5 den 60');
   return [6, giay];
 }
+
+/// Tat han dong ho (System OFF). Byte AA de tranh tat nham. Bat lai: giu nut SOS 2 giay hoac cam sac.
+/// Chi sketch ble_suc_khoe (tu 12/11/2026) co lenh nay; firmware 1.5 (ble_suc_khoe_huyet_ap) chua co nen bo qua.
+const lenhTatDongHo = [7, 0xAA];
 
 /// ECG: dong ho lay mau 250 lan/giay trong 30 giay.
 const tanSoEcg = 250;

@@ -79,6 +79,15 @@ void main() {
     expect(() => lenhThoiGianSang(61), throwsArgumentError);
   });
 
+  test('lenh tat dong ho', () {
+    expect(lenhTatDongHo, [7, 0xAA]);
+  });
+
+  test('co pin yeu (bit4)', () {
+    expect(SoDo.tuByte(hex('01 18 00 00 00 00 AC 0D 0B 00'))!.pinYeu, isTrue);
+    expect(SoDo.tuByte(hex('01 08 00 00 00 00 AC 0D 0B 00'))!.pinYeu, isFalse);
+  });
+
   group('Noi dung SMS', () {
     final luc = DateTime(2026, 10, 21, 14, 32);
     test('te nga co vi tri, bo dau ten', () {
