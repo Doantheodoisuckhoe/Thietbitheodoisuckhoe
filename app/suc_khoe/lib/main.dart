@@ -14,6 +14,9 @@ import 'dong_ho.dart';
 import 'giao_thuc.dart';
 import 'luu_tru.dart';
 import 'man_hinh_ecg.dart';
+import 'do_huyet_ap.dart';
+import 'ho_so_huyet_ap.dart';
+import 'man_hinh_huyet_ap.dart';
 import 'xu_ly_canh_bao.dart';
 
 final dongHo = DongHo();
@@ -28,6 +31,15 @@ final doEcg = DoEcg(
   },
   coEcg: () => dongHo.coEcg,
 );
+// Huyet ap uoc luong (PAT): dung chung DoEcg, ket qua gui xuong dong ho va tai len Firebase.
+final hoSoHa = HoSoHuyetAp();
+final doHuyetAp = DoHuyetAp(
+  doEcg: doEcg,
+  hoSo: hoSoHa,
+  coHuyetAp: () => dongHo.coHuyetAp,
+  guiKetQua: dongHo.guiKetQuaHuyetAp,
+  taiLen: damMay.nhanHuyetAp,
+);
 late final XuLyCanhBao xuLy;
 final _thongBao = GlobalKey<ScaffoldMessengerState>();
 final _dieuHuong = GlobalKey<NavigatorState>();
@@ -36,6 +48,7 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   FlutterForegroundTask.initCommunicationPort();
   await luuTru.tai();
+  await hoSoHa.tai();
   xuLy = XuLyCanhBao(
     guiSms: dt.guiSms,
     layViTri: dt.layViTri,
@@ -51,6 +64,7 @@ void main() async {
     doEcg.matKetNoi();
   };
   dongHo.khiCoGoiEcg = doEcg.nhanGoi;
+  dongHo.khiCoGoiPpg = doHuyetAp.nhanGoiPpg;
   runApp(const UngDung());
 }
 
@@ -248,13 +262,39 @@ class TrangSoDo extends StatelessWidget {
             icon: const Icon(Icons.vibration),
             label: const Text('Tìm đồng hồ (rung 2 giây)'),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: 16),
+          Text('Thời gian sáng màn hình đồng hồ', style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 6),
+          SegmentedButton<int>(
+            segments: [
+              for (final g in thoiGianSangChoChon) ButtonSegment(value: g, label: Text('${g}s')),
+            ],
+            selected: {dongHo.thoiGianSang},
+            showSelectedIcon: false,
+            onSelectionChanged: (chon) => dongHo.datThoiGianSang(chon.first),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Bấm nhanh nút trên đồng hồ để bật màn; màn tự tắt sau thời gian này. '
+            'Màn không có chân đèn nền nên không chỉnh được độ sáng.'
+            '${ketNoi ? '' : ' Chưa kết nối: sẽ gửi khi kết nối lại.'}',
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+          const SizedBox(height: 16),
           FilledButton.tonalIcon(
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(
               builder: (_) => ManHinhEcg(doEcg: doEcg, dongHo: dongHo, luuTru: luuTru),
             )),
             icon: const Icon(Icons.monitor_heart),
             label: const Text('Đo điện tim (ECG) 30 giây'),
+          ),
+          const SizedBox(height: 8),
+          FilledButton.tonalIcon(
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(
+              builder: (_) => ManHinhHuyetAp(doHuyetAp: doHuyetAp, hoSo: hoSoHa, dongHo: dongHo),
+            )),
+            icon: const Icon(Icons.bloodtype),
+            label: const Text('Đo huyết áp (ước lượng)'),
           ),
           const SizedBox(height: 8),
           OutlinedButton.icon(

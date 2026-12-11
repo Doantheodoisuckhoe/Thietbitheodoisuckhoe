@@ -1,0 +1,2688 @@
+(export
+	(version "E")
+	(design
+		(source "C:\\DoAnTotNghiep\\hardware\\pcb_module_v2_2\\dong_ho_module_v2_2.kicad_sch")
+		(date "2026-11-17T14:00:59")
+		(tool "Eeschema 10.0.7")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "Dong ho suc khoe - module")
+				(company)
+				(rev "2.2")
+				(date "2026-11-17")
+				(source "dong_ho_module_v2_2.kicad_sch")
+				(comment
+					(number "1")
+					(value "Be mat ENIG")
+				)
+				(comment
+					(number "2")
+					(value "XIAO nRF52840 Sense + MAX30102 + AD8232 + MAX30205 (dạng module), màn GC9A01")
+				)
+				(comment
+					(number "3")
+					(value "Mạch 2 lớp, mọi module hàn/cắm thẳng, chỉ còn 2 dây pin và 2 dây motor")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "10uF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Tụ gốm 0805 X5R/X7R, 10 V trở lên")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Tụ gốm 0805 X5R/X7R, 10 V trở lên")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ff92f98a-57d6-57a2-9bfa-983b57f57475")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Tụ gốm 0805 X5R/X7R, 10 V trở lên")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Tụ gốm 0805 X5R/X7R, 10 V trở lên")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "25fef33c-2717-5319-88a0-7233c95eb6f1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "10uF")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(description "Tụ gốm 0805 X5R/X7R, 10 V trở lên")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Tụ gốm 0805 X5R/X7R, 10 V trở lên")
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "812db9b3-238b-574a-b18c-379dc55da79a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SS14")
+			(footprint "Diode_SMD:D_SMA")
+			(description "Diode Schottky 40 V 1 A, SMA (D5: chặn dòng ngược về pogo; D1: dập xung ngược motor)")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Diode Schottky 40 V 1 A, SMA (D5: chặn dòng ngược về pogo; D1: dập xung ngược motor)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "SS14")
+				(description "40V 1A Schottky Diode, SMA")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SMA*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fa9a8d9b-d8df-5027-af29-c6bb83d6f38b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "1N4148WS")
+			(footprint "Diode_SMD:D_SOD-323")
+			(description "Diode tín hiệu 75 V 150 mA, SOD-323 (cổng OR LO+ / LO-)")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Diode tín hiệu 75 V 150 mA, SOD-323 (cổng OR LO+ / LO-)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4148WS")
+				(description "75V 0.15A Fast switching Diode, SOD-323")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SOD?323*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3d3c7179-9af9-554f-8eaf-f02dcb2a1f6d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "1N4148WS")
+			(footprint "Diode_SMD:D_SOD-323")
+			(description "Diode tín hiệu 75 V 150 mA, SOD-323 (cổng OR LO+ / LO-)")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Diode tín hiệu 75 V 150 mA, SOD-323 (cổng OR LO+ / LO-)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "1N4148WS")
+				(description "75V 0.15A Fast switching Diode, SOD-323")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SOD?323*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4d2dd10f-b2b0-539d-a7b8-afe59d46a78a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "SMAJ5.0A")
+			(footprint "Diode_SMD:D_SMA")
+			(description "TVS một chiều 5 V, 400 W, SMA (bảo vệ chân sạc)")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "TVS một chiều 5 V, 400 W, SMA (bảo vệ chân sạc)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "SMAJ5.0A")
+				(description "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "unidirectional diode TVS voltage suppressor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SMA*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "735202d7-d0c2-51fa-b553-7a193d3b0931")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "SS14")
+			(footprint "Diode_SMD:D_SMA")
+			(description "Diode Schottky 40 V 1 A, SMA (D5: chặn dòng ngược về pogo; D1: dập xung ngược motor)")
+			(fields
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Diode Schottky 40 V 1 A, SMA (D5: chặn dòng ngược về pogo; D1: dập xung ngược motor)")
+			)
+			(libsource
+				(lib "Diode")
+				(part "SS14")
+				(description "40V 1A Schottky Diode, SMA")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "D*SMA*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b6937265-890c-5f1a-9335-87fb1bff7c40")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "E1")
+			(value "Điện cực LA (cổ tay)")
+			(footprint "DoAnModule:DienCuc_ECG_9x16mm")
+			(description "Điện cực ECG LA: pad đồng lộ 9x16 mm ở mặt da")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:DienCuc_ECG_9x16mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Điện cực ECG LA: pad đồng lộ 9x16 mm ở mặt da")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "11da829f-e95b-5c8f-b67e-aca348b55a6f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "E2")
+			(value "Điện cực RL (cổ tay)")
+			(footprint "DoAnModule:DienCuc_ECG_9x16mm")
+			(description "Điện cực ECG RL: pad đồng lộ 9x16 mm ở mặt da")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:DienCuc_ECG_9x16mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Điện cực ECG RL: pad đồng lộ 9x16 mm ở mặt da")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "046b2ae4-45ca-54eb-86d3-fa7369321005")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "E3")
+			(value "Điện cực RA (ngón tay)")
+			(footprint "DoAnModule:DienCuc_RA_8x9.6mm")
+			(description "Điện cực ECG RA: pad đồng lộ 8x9,6 mm ở mặt trên, mép mạch. Hàn 1 chân lò xo/pogo lên E3 để chạm nút kim loại trên vỏ (chiều dài lò xo chờ chiều cao vỏ)")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:DienCuc_RA_8x9.6mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Điện cực ECG RA: pad đồng lộ 8x9,6 mm ở mặt trên, mép mạch. Hàn 1 chân lò xo/pogo lên E3 để chạm nút kim loại trên vỏ (chiều dài lò xo chờ chiều cao vỏ)")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x01")
+				(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "da43d62a-64a1-5269-bd78-1fff56d62e82")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "Pogo sạc (nam châm)")
+			(footprint "DoAnModule:Pogo_TuTinh_2pin_P2.54")
+			(description "Chân sạc pogo nam châm 2 chân (đã đo: thân 12,5 x 4,0 mm, cao ~4 mm, 2 chân bước 2,54 giữa thân), hàn thẳng mặt dưới: 1 = +5V sạc, 2 = GND")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:Pogo_TuTinh_2pin_P2.54")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Chân sạc pogo nam châm 2 chân (đã đo: thân 12,5 x 4,0 mm, cao ~4 mm, 2 chân bước 2,54 giữa thân), hàn thẳng mặt dưới: 1 = +5V sạc, 2 = GND")
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7b76b57f-12d0-5409-9898-5eb3967e1aab")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "M1")
+			(value "Motor rung 1027")
+			(footprint "DoAnModule:Motor_1027_2pad_P4.0_TAM")
+			(description "Motor rung đồng xu 1027 (10 mm, 3 V), 2 dây hàn thẳng vào pad (TẠM: bước 4,0 mm): 1 = +3V3, 2 = MOTOR_N")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:Motor_1027_2pad_P4.0_TAM")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Motor rung đồng xu 1027 (10 mm, 3 V), 2 dây hàn thẳng vào pad (TẠM: bước 4,0 mm): 1 = +3V3, 2 = MOTOR_N")
+			)
+			(libsource
+				(lib "Motor")
+				(part "Motor_DC")
+				(description "DC Motor")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "DC Motor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "PinHeader*P2.54mm* TerminalBlock*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "abe1a3ba-0bf7-501a-a112-35573228afc7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "AO3400A")
+			(footprint "Package_TO_SOT_SMD:SOT-23")
+			(description "MOSFET kênh N 30 V 5,7 A, SOT-23 (đóng cắt motor)")
+			(fields
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "MOSFET kênh N 30 V 5,7 A, SOT-23 (đóng cắt motor)")
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "AO3400A")
+				(description "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "N-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOT?23*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "be3e295c-c75d-5849-b479-55365fec58c4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "100R")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Điện trở 0805, 1%")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Điện trở 0805, 1%")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d01a8da4-4142-5698-a1bb-5eea6ddbfd7c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Điện trở 0805, 1%")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Điện trở 0805, 1%")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9713f361-5173-549f-991b-d178e41763d7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Điện trở 0805, 1%")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Điện trở 0805, 1%")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4370c9fc-ee0a-531f-8ab5-02ed8bbfc7cb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "SW1")
+			(value "SOS 6x6x7.5 góc vuông")
+			(footprint "DoAnModule:SW_SOS_6x6_GocVuong_TAM")
+			(description "Nút nhấn 6x6x7,5 mm góc vuông hàn mép mạch (TẠM: chưa mua nút, footprint 6,5 x 4,5 mm): 1 = D9, 2 = GND")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:SW_SOS_6x6_GocVuong_TAM")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Nút nhấn 6x6x7,5 mm góc vuông hàn mép mạch (TẠM: chưa mua nút, footprint 6,5 x 4,5 mm): 1 = D9, 2 = GND")
+			)
+			(libsource
+				(lib "Switch")
+				(part "SW_Push")
+				(description "Push button switch, generic, two pins")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "switch normally-open pushbutton push-button")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "857cb1d9-b70b-5e7e-b46d-3ac5ac60eef9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "XIAO nRF52840 Sense")
+			(footprint "DoAnModule:XIAO_nRF52840_DeCam_2x7_P2.54_15.24mm")
+			(description "Seeed XIAO nRF52840 Sense hàn thẳng lên mạch bằng 2 hàng chân 1x7 (2,54 mm, hai hàng cách 15,24 mm)")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:XIAO_nRF52840_DeCam_2x7_P2.54_15.24mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Seeed XIAO nRF52840 Sense hàn thẳng lên mạch bằng 2 hàng chân 1x7 (2,54 mm, hai hàng cách 15,24 mm)")
+			)
+			(libsource
+				(lib "DoAnModule")
+				(part "XIAO_nRF52840_Sense_DeCam")
+				(description "Seeed XIAO nRF52840 Sense hàn thẳng lên mạch bằng 2 hàng chân 1x7 (2,54 mm, hai hàng cách 15,24 mm)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "32f33f0d-ad14-5eff-a220-d4cca392a02f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "MAX30102 (module 2x4)")
+			(footprint "DoAnModule:Module_MAX30102_2x4")
+			(description "Module MAX30102 đen 2x4 (không mã, I2C 0x57): 1 VIN, 2 SDA, 3 SCL, 4 GND, 5 GND, 6 RD, 7 IRD, 8 INT. Giữ cầu hàn kéo lên ở 3V3. Footprint đã dùng đúng trên mạch v1.3")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:Module_MAX30102_2x4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Module MAX30102 đen 2x4 (không mã, I2C 0x57): 1 VIN, 2 SDA, 3 SCL, 4 GND, 5 GND, 6 RD, 7 IRD, 8 INT. Giữ cầu hàn kéo lên ở 3V3. Footprint đã dùng đúng trên mạch v1.3")
+			)
+			(libsource
+				(lib "DoAnModule")
+				(part "Module_MAX30102")
+				(description "Module MAX30102 đen 2x4 (không mã, I2C 0x57): 1 VIN, 2 SDA, 3 SCL, 4 GND, 5 GND, 6 RD, 7 IRD, 8 INT. Giữ cầu hàn kéo lên ở 3V3. Footprint đã dùng đúng trên mạch v1.3")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "477f879a-ef3c-508b-8bba-49eeccaa6d43")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "CJMCU-30205")
+			(footprint "DoAnModule:Module_CJMCU-30205_1x8")
+			(description "Module CJMCU-30205 (MAX30205, I2C 0x48 khi A0=A1=A2=GND), header 1x8: VCC GND SDA SCL OS A0 A1 A2. VCC chỉ 3,3 V. Mặt chip hướng ra da. Footprint đã dùng đúng trên mạch v1.3")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:Module_CJMCU-30205_1x8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Module CJMCU-30205 (MAX30205, I2C 0x48 khi A0=A1=A2=GND), header 1x8: VCC GND SDA SCL OS A0 A1 A2. VCC chỉ 3,3 V. Mặt chip hướng ra da. Footprint đã dùng đúng trên mạch v1.3")
+			)
+			(libsource
+				(lib "DoAnModule")
+				(part "Module_MAX30205_CJMCU")
+				(description "Module CJMCU-30205 (MAX30205, I2C 0x48 khi A0=A1=A2=GND), header 1x8: VCC GND SDA SCL OS A0 A1 A2. VCC chỉ 3,3 V. Mặt chip hướng ra da. Footprint đã dùng đúng trên mạch v1.3")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "23dacc6c-ed26-5e29-8783-a67837ef3727")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "AD8232 (module)")
+			(footprint "DoAnModule:Module_AD8232_9chan")
+			(description "Module AD8232 đỏ CJMCU-8232 (ECG) cắm thẳng vào mạch qua 9 lỗ (đo trên module thật): 1 RA, 2 LA, 3 RL, 4 GND, 5 3V3, 6 OUTPUT, 7 LO-, 8 LO+, 9 SDN (bỏ trống)")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:Module_AD8232_9chan")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Module AD8232 đỏ CJMCU-8232 (ECG) cắm thẳng vào mạch qua 9 lỗ (đo trên module thật): 1 RA, 2 LA, 3 RL, 4 GND, 5 3V3, 6 OUTPUT, 7 LO-, 8 LO+, 9 SDN (bỏ trống)")
+			)
+			(libsource
+				(lib "DoAnModule")
+				(part "Module_AD8232")
+				(description "Module AD8232 đỏ CJMCU-8232 (ECG) cắm thẳng vào mạch qua 9 lỗ (đo trên module thật): 1 RA, 2 LA, 3 RL, 4 GND, 5 3V3, 6 OUTPUT, 7 LO-, 8 LO+, 9 SDN (bỏ trống)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fbf73dd7-9dfe-5e68-b389-5c808dc7c8ec")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "GC9A01 1.28in")
+			(footprint "DoAnModule:Display_GC9A01_8chan")
+			(description "Màn tròn GC9A01 1,28in module 7 chân (SPI) hàn thẳng vào mạch. Thứ tự đã xác nhận trên module thật (nhìn mặt màn trái -> phải): 1 RST, 2 CS, 3 DC, 4 SDA, 5 SCL, 6 GND, 7 VCC. Pad 8 BLK không dùng (đèn nền luôn sáng)")
+			(fields
+				(field
+					(name "Footprint") "DoAnModule:Display_GC9A01_8chan")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Màn tròn GC9A01 1,28in module 7 chân (SPI) hàn thẳng vào mạch. Thứ tự đã xác nhận trên module thật (nhìn mặt màn trái -> phải): 1 RST, 2 CS, 3 DC, 4 SDA, 5 SCL, 6 GND, 7 VCC. Pad 8 BLK không dùng (đèn nền luôn sáng)")
+			)
+			(libsource
+				(lib "DoAnModule")
+				(part "Display_GC9A01")
+				(description "Màn tròn GC9A01 1,28in module 7 chân (SPI) hàn thẳng vào mạch. Thứ tự đã xác nhận trên module thật (nhìn mặt màn trái -> phải): 1 RST, 2 CS, 3 DC, 4 SDA, 5 SCL, 6 GND, 7 VCC. Pad 8 BLK không dùng (đèn nền luôn sáng)")
+			)
+			(property
+				(name "Sheetname")
+				(value "dong_ho_module_v2_2")
+			)
+			(property
+				(name "Sheetfile")
+				(value "dong_ho_module_v2_2.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "54edaa33-6bd7-5769-b173-fe875eebb574")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x01")
+			(description "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x01")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "1N4148WS")
+			(description "75V 0.15A Fast switching Diode, SOD-323")
+			(docs "https://www.vishay.com/docs/85751/1n4148ws.pdf")
+			(footprints
+				(fp "D*SOD?323*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "1N4148WS")
+				(field
+					(name "Footprint") "Diode_SMD:D_SOD-323")
+				(field
+					(name "Datasheet") "https://www.vishay.com/docs/85751/1n4148ws.pdf")
+				(field
+					(name "Description") "75V 0.15A Fast switching Diode, SOD-323")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "SMAJ5.0A")
+			(description "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)")
+			(docs "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet")
+			(footprints
+				(fp "D*SMA*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SMAJ5.0A")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "https://www.littelfuse.com/media?resourcetype=datasheets&itemid=75e32973-b177-4ee3-a0ff-cedaf1abdb93&filename=smaj-datasheet")
+				(field
+					(name "Description") "400W unidirectional Transient Voltage Suppressor, 5.0Vr, SMA(DO-214AC)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "A1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Diode")
+			(part "SS14")
+			(description "40V 1A Schottky Diode, SMA")
+			(docs "https://www.vishay.com/docs/88746/ss12.pdf")
+			(footprints
+				(fp "D*SMA*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "SS14")
+				(field
+					(name "Footprint") "Diode_SMD:D_SMA")
+				(field
+					(name "Datasheet") "https://www.vishay.com/docs/88746/ss12.pdf")
+				(field
+					(name "Description") "40V 1A Schottky Diode, SMA")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "DoAnModule")
+			(part "Display_GC9A01")
+			(description "Màn tròn GC9A01 1,28in module 7 chân (SPI) hàn thẳng vào mạch. Thứ tự đã xác nhận trên module thật (nhìn mặt màn trái -> phải): 1 RST, 2 CS, 3 DC, 4 SDA, 5 SCL, 6 GND, 7 VCC. Pad 8 BLK không dùng (đèn nền luôn sáng)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "GC9A01 1.28in")
+				(field
+					(name "Footprint") "DoAnModule:Display_GC9A01_8chan")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Màn tròn GC9A01 1,28in module 7 chân (SPI) hàn thẳng vào mạch. Thứ tự đã xác nhận trên module thật (nhìn mặt màn trái -> phải): 1 RST, 2 CS, 3 DC, 4 SDA, 5 SCL, 6 GND, 7 VCC. Pad 8 BLK không dùng (đèn nền luôn sáng)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "RST")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "CS")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "DC")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "SDA")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "7")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "8")
+					(name "BLK")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "DoAnModule")
+			(part "Module_AD8232")
+			(description "Module AD8232 đỏ CJMCU-8232 (ECG) cắm thẳng vào mạch qua 9 lỗ (đo trên module thật): 1 RA, 2 LA, 3 RL, 4 GND, 5 3V3, 6 OUTPUT, 7 LO-, 8 LO+, 9 SDN (bỏ trống)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Module AD8232")
+				(field
+					(name "Footprint") "DoAnModule:Module_AD8232_9chan")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Module AD8232 đỏ CJMCU-8232 (ECG) cắm thẳng vào mạch qua 9 lỗ (đo trên module thật): 1 RA, 2 LA, 3 RL, 4 GND, 5 3V3, 6 OUTPUT, 7 LO-, 8 LO+, 9 SDN (bỏ trống)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "RA")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "LA")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "RL")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "3.3V")
+					(type "power_in")
+				)
+				(pin
+					(num "6")
+					(name "OUTPUT")
+					(type "output")
+				)
+				(pin
+					(num "7")
+					(name "LO-")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "LO+")
+					(type "output")
+				)
+				(pin
+					(num "9")
+					(name "SDN")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "DoAnModule")
+			(part "Module_MAX30102")
+			(description "Module MAX30102 đen 2x4 (không mã, I2C 0x57): 1 VIN, 2 SDA, 3 SCL, 4 GND, 5 GND, 6 RD, 7 IRD, 8 INT. Giữ cầu hàn kéo lên ở 3V3. Footprint đã dùng đúng trên mạch v1.3")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "Module MAX30102")
+				(field
+					(name "Footprint") "DoAnModule:Module_MAX30102_2x4")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Module MAX30102 đen 2x4 (không mã, I2C 0x57): 1 VIN, 2 SDA, 3 SCL, 4 GND, 5 GND, 6 RD, 7 IRD, 8 INT. Giữ cầu hàn kéo lên ở 3V3. Footprint đã dùng đúng trên mạch v1.3")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "RD")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "IRD")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "INT")
+					(type "output")
+				)
+			)
+		)
+		(libpart
+			(lib "DoAnModule")
+			(part "Module_MAX30205_CJMCU")
+			(description "Module CJMCU-30205 (MAX30205, I2C 0x48 khi A0=A1=A2=GND), header 1x8: VCC GND SDA SCL OS A0 A1 A2. VCC chỉ 3,3 V. Mặt chip hướng ra da. Footprint đã dùng đúng trên mạch v1.3")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "CJMCU-30205")
+				(field
+					(name "Footprint") "DoAnModule:Module_CJMCU-30205_1x8")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Module CJMCU-30205 (MAX30205, I2C 0x48 khi A0=A1=A2=GND), header 1x8: VCC GND SDA SCL OS A0 A1 A2. VCC chỉ 3,3 V. Mặt chip hướng ra da. Footprint đã dùng đúng trên mạch v1.3")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "SCL")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "OS")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "A0")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "A1")
+					(type "input")
+				)
+				(pin
+					(num "8")
+					(name "A2")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "DoAnModule")
+			(part "XIAO_nRF52840_Sense_DeCam")
+			(description "Seeed XIAO nRF52840 Sense hàn thẳng lên mạch bằng 2 hàng chân 1x7 (2,54 mm, hai hàng cách 15,24 mm)")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "XIAO nRF52840 Sense")
+				(field
+					(name "Footprint") "DoAnModule:XIAO_nRF52840_DeCam_2x7_P2.54_15.24mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Seeed XIAO nRF52840 Sense hàn thẳng lên mạch bằng 2 hàng chân 1x7 (2,54 mm, hai hàng cách 15,24 mm)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "D0/A0")
+					(type "bidirectional")
+				)
+				(pin
+					(num "2")
+					(name "D1")
+					(type "bidirectional")
+				)
+				(pin
+					(num "3")
+					(name "D2")
+					(type "bidirectional")
+				)
+				(pin
+					(num "4")
+					(name "D3")
+					(type "bidirectional")
+				)
+				(pin
+					(num "5")
+					(name "D4/SDA")
+					(type "bidirectional")
+				)
+				(pin
+					(num "6")
+					(name "D5/SCL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "D6/TX")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "D7/RX")
+					(type "bidirectional")
+				)
+				(pin
+					(num "9")
+					(name "D8/SCK")
+					(type "bidirectional")
+				)
+				(pin
+					(num "10")
+					(name "D9/MISO")
+					(type "bidirectional")
+				)
+				(pin
+					(num "11")
+					(name "D10/MOSI")
+					(type "bidirectional")
+				)
+				(pin
+					(num "12")
+					(name "3V3")
+					(type "power_out")
+				)
+				(pin
+					(num "13")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "14")
+					(name "5V")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Motor")
+			(part "Motor_DC")
+			(description "DC Motor")
+			(footprints
+				(fp "PinHeader*P2.54mm*")
+				(fp "TerminalBlock*")
+			)
+			(fields
+				(field
+					(name "Reference") "M")
+				(field
+					(name "Value") "Motor_DC")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "DC Motor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "-")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Switch")
+			(part "SW_Push")
+			(description "Push button switch, generic, two pins")
+			(fields
+				(field
+					(name "Reference") "SW")
+				(field
+					(name "Value") "SW_Push")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Push button switch, generic, two pins")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_FET")
+			(part "AO3400A")
+			(description "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23")
+			(docs "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf")
+			(footprints
+				(fp "SOT?23*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "AO3400A")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:SOT-23")
+				(field
+					(name "Datasheet") "http://www.aosmd.com/pdfs/datasheet/AO3400A.pdf")
+				(field
+					(name "Description") "30V Vds, 5.7A Id, N-Channel MOSFET, SOT-23")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "G")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "S")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "D")
+					(type "passive")
+				)
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Diode")
+			(uri "${KICAD10_SYMBOL_DIR}/Diode.kicad_sym")
+		)
+		(library
+			(logical "DoAnModule")
+			(uri "${KIPRJMOD}/lib/DoAnModule.kicad_sym")
+		)
+		(library
+			(logical "Motor")
+			(uri "${KICAD10_SYMBOL_DIR}/Motor.kicad_sym")
+		)
+		(library
+			(logical "Switch")
+			(uri "${KICAD10_SYMBOL_DIR}/Switch.kicad_sym")
+		)
+		(library
+			(logical "Transistor_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "+3V3")
+			(class "Nguon")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "M1")
+				(pin "1")
+				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "12")
+				(pinfunction "3V3_12")
+				(pintype "power_out")
+			)
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "3.3V_5")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "RST_1")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "7")
+				(pinfunction "VCC_7")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "+5V")
+			(class "Nguon")
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "14")
+				(pinfunction "5V_14")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "/ECG_LA")
+			(class "Default")
+			(node
+				(ref "E1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "LA_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/ECG_LOD")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "D1_2")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "5")
+			(name "/ECG_OUT")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "D0/A0_1")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "OUTPUT_6")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "6")
+			(name "/ECG_RA")
+			(class "Default")
+			(node
+				(ref "E3")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "RA_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
+			(name "/ECG_RL")
+			(class "Default")
+			(node
+				(ref "E2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "RL_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "8")
+			(name "/I2C_SCL")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "6")
+				(pinfunction "D5/SCL_6")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "SCL_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "SCL_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "9")
+			(name "/I2C_SDA")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "D4/SDA_5")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "SDA_2")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "SDA_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "10")
+			(name "/LO_N")
+			(class "Default")
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "LO-_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "11")
+			(name "/LO_P")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "LO+_8")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "12")
+			(name "/MOTOR_EN")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "D2_3")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "13")
+			(name "/MOTOR_G")
+			(class "Default")
+			(node
+				(ref "Q1")
+				(pin "1")
+				(pinfunction "G_1")
+				(pintype "input")
+			)
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/MOTOR_N")
+			(class "Nguon")
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "M1")
+				(pin "2")
+				(pinfunction "-_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "3")
+				(pinfunction "D_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/SOS_BTN")
+			(class "Default")
+			(node
+				(ref "SW1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "10")
+				(pinfunction "D9/MISO_10")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "16")
+			(name "/TFT_BLK")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "D3_4")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "BLK_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "17")
+			(name "/TFT_CS")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "8")
+				(pinfunction "D7/RX_8")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "CS_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "18")
+			(name "/TFT_DC")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "7")
+				(pinfunction "D6/TX_7")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "DC_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "19")
+			(name "/TFT_MOSI")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "11")
+				(pinfunction "D10/MOSI_11")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "SDA_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "20")
+			(name "/TFT_SCK")
+			(class "Default")
+			(node
+				(ref "U1")
+				(pin "9")
+				(pinfunction "D8/SCK_9")
+				(pintype "bidirectional")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "SCL_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "21")
+			(name "/VCHG")
+			(class "Nguon")
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "A1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "GND")
+			(class "Nguon")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "Q1")
+				(pin "2")
+				(pinfunction "S_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "SW1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "13")
+				(pinfunction "GND_13")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "GND_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "A0_6")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "A1_7")
+				(pintype "input")
+			)
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "A2_8")
+				(pintype "input")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "GND_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "GND_6")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "23")
+			(name "unconnected-(U2-INT-Pad8)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "INT_8")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "24")
+			(name "unconnected-(U2-IRD-Pad7)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "IRD_7")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "25")
+			(name "unconnected-(U2-RD-Pad6)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "RD_6")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "26")
+			(name "unconnected-(U3-OS-Pad5)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "OS_5")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "27")
+			(name "unconnected-(U4-SDN-Pad9)")
+			(class "Default")
+			(node
+				(ref "U4")
+				(pin "9")
+				(pinfunction "SDN_9")
+				(pintype "input+no_connect")
+			)
+		)
+	)
+)

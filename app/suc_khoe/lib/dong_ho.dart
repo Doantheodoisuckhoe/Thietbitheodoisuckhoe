@@ -6,6 +6,7 @@ import 'package:flutter_blue_plus/flutter_blue_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'giao_thuc.dart';
+import 'huyet_ap.dart';
 
 enum TrangThai { tatBluetooth, dangTim, dangKetNoi, daKetNoi, matKetNoi }
 
@@ -21,6 +22,7 @@ extension MoTaTrangThai on TrangThai {
 
 class DongHo extends ChangeNotifier {
   static const _khoaId = 'dong_ho_id';
+  static const _khoaThoiGianSang = 'thoi_gian_sang_man_hinh';
   static final _guidDichVu = Guid(uuidDichVu);
 
   /// Ham xu ly khi co goi Canh bao (main.dart gan vao XuLyCanhBao).
@@ -28,18 +30,27 @@ class DongHo extends ChangeNotifier {
   void Function(SoDo)? khiCoSoDo;
   void Function()? khiMatKetNoi;
   void Function(GoiEcg)? khiCoGoiEcg;
+  void Function(GoiPpg)? khiCoGoiPpg; // huyet ap: song PPG trong luc do ECG
 
   TrangThai trangThai = TrangThai.dangTim;
   SoDo? soDo;
   String? id;
   String? loi;
 
+  /// Bam nut thi man dong ho sang bao nhieu giay (mot trong thoiGianSangChoChon).
+  int thoiGianSang = thoiGianSangMacDinh;
+
   BluetoothDevice? _thietBi;
   BluetoothCharacteristic? _dtLenh;
   BluetoothCharacteristic? _dtEcg;
+  BluetoothCharacteristic? _dtPpg;
+  BluetoothCharacteristic? _dtKetQuaHa;
 
   /// Dong ho co dac tinh ECG (firmware tu 28/10/2026).
   bool get coEcg => _dtEcg != null && trangThai == TrangThai.daKetNoi;
+
+  /// Dong ho co dac tinh PPG va ket qua huyet ap (firmware 1.3, sketch ble_suc_khoe_huyet_ap).
+  bool get coHuyetAp => coEcg && _dtPpg != null && _dtKetQuaHa != null;
   final List<StreamSubscription> _dangNghe = [];
   StreamSubscription? _ngheTrangThai;
   bool _dangChay = false;
@@ -55,6 +66,8 @@ class DongHo extends ChangeNotifier {
     _dangChay = true;
     final prefs = await SharedPreferences.getInstance();
     id = prefs.getString(_khoaId);
+    final sang = prefs.getInt(_khoaThoiGianSang);
+    if (sang != null && thoiGianSangChoChon.contains(sang)) thoiGianSang = sang;
 
     FlutterBluePlus.adapterState.listen((s) {
       if (s == BluetoothAdapterState.on) {
@@ -139,6 +152,8 @@ class DongHo extends ChangeNotifier {
       _dangNghe.clear();
       _dtLenh = null;
       _dtEcg = null;
+      _dtPpg = null;
+      _dtKetQuaHa = null;
       if (trangThai != TrangThai.tatBluetooth && trangThai != TrangThai.dangKetNoi) {
         _dat(TrangThai.matKetNoi);
       }
@@ -194,11 +209,25 @@ class DongHo extends ChangeNotifier {
         await dtEcg.setNotifyValue(true);
       }
       _dtEcg = dtEcg;
+
+      // Huyet ap (firmware 1.3; firmware cu khong co thi bo qua): song PPG + ghi ket qua de dong ho hien.
+      final dtPpg = dv.characteristics.where((c) => c.uuid == Guid(uuidPpg)).firstOrNull;
+      if (dtPpg != null) {
+        _dangNghe.add(dtPpg.onValueReceived.listen((b) {
+          final g = GoiPpg.tuByte(b);
+          if (g != null) khiCoGoiPpg?.call(g);
+        }));
+        await dtPpg.setNotifyValue(true);
+      }
+      _dtPpg = dtPpg;
+      _dtKetQuaHa = dv.characteristics.where((c) => c.uuid == Guid(uuidKetQuaHuyetAp)).firstOrNull;
       loi = null;
       _dat(TrangThai.daKetNoi);
 
       // Dong bo gio cho man hinh dong ho (firmware cu bo qua lenh nay).
       await guiLenh(lenhDatGio(DateTime.now()));
+      // Dong ho khong luu thoi gian sang vao flash: gui lai moi lan ket noi (firmware cu bo qua).
+      await guiLenh(lenhThoiGianSang(thoiGianSang));
 
       // Canh bao xay ra luc chua ket noi: doc gia tri dang cho tren dong ho.
       final c = CanhBao.tuByte(await dtCanhBao.read());
@@ -209,6 +238,27 @@ class DongHo extends ChangeNotifier {
     } finally {
       _dangCaiDat = false;
     }
+  }
+
+  /// Ghi ket qua huyet ap xuong dong ho (4 byte, xem lenhKetQuaHuyetAp trong huyet_ap.dart).
+  Future<void> guiKetQuaHuyetAp(List<int> goi) async {
+    final dt = _dtKetQuaHa;
+    if (dt == null) return;
+    try {
+      await dt.write(goi, withoutResponse: false);
+    } catch (_) {
+      // Mat ket noi giua chung: ket qua van co tren app va Firebase.
+    }
+  }
+
+  /// Doi thoi gian sang man hinh: luu lai, dang ket noi thi gui ngay (lan bam nut sau tren dong ho moi ap dung).
+  Future<void> datThoiGianSang(int giay) async {
+    if (!thoiGianSangChoChon.contains(giay) || giay == thoiGianSang) return;
+    thoiGianSang = giay;
+    notifyListeners();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_khoaThoiGianSang, giay);
+    if (trangThai == TrangThai.daKetNoi) await guiLenh(lenhThoiGianSang(giay));
   }
 
   Future<void> guiLenh(List<int> lenh) async {

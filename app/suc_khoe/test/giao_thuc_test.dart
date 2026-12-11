@@ -69,6 +69,16 @@ void main() {
     expect(lenhDatGio(DateTime(2026, 10, 30, 12, 34, 56)), [5, 0x70, 0x4B, 0x77, 0x32]);
   });
 
+  test('lenh thoi gian sang man hinh: 06 + so giay', () {
+    expect(thoiGianSangChoChon, [5, 10, 20, 30, 60]);
+    expect(thoiGianSangChoChon, contains(thoiGianSangMacDinh));
+    expect(lenhThoiGianSang(5), [6, 5]);
+    expect(lenhThoiGianSang(60), [6, 60]);
+    // Ngoai 5..60 giay thi firmware bo qua, app cung khong cho gui.
+    expect(() => lenhThoiGianSang(4), throwsArgumentError);
+    expect(() => lenhThoiGianSang(61), throwsArgumentError);
+  });
+
   group('Noi dung SMS', () {
     final luc = DateTime(2026, 10, 21, 14, 32);
     test('te nga co vi tri, bo dau ten', () {

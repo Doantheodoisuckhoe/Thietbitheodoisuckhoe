@@ -5,6 +5,7 @@ import {
 import { cheDoDemo, dangNhap, dangXuat, taiSongEcg, theoDoiDangNhap, theoDoiDuLieu } from './duLieu.js'
 import { bienDo, chiaDai, giaiMaMau, locEcg, tenFileCsv, thanhCsv, TAN_SO_ECG } from './ecg.js'
 import { gio, lienKetBanDo, ngayGio, PHUT, tinhTrang } from './tinhTrang.js'
+import { KhoiHuyetAp } from './HuyetAp.jsx'
 
 export default function App() {
   const [nguoiDung, setNguoiDung] = useState(undefined) // undefined = dang kiem tra
@@ -64,7 +65,7 @@ function useBayGio(chuKy = 15000) {
 }
 
 function BangTheoDoi({ nguoiDung }) {
-  const [d, setD] = useState({ thongTin: null, hienTai: null, soDo: [], canhBao: [], ecg: [], loi: null, daTai: false })
+  const [d, setD] = useState({ thongTin: null, hienTai: null, soDo: [], canhBao: [], ecg: [], huyetAp: [], loi: null, daTai: false })
   useEffect(() => theoDoiDuLieu(nguoiDung.uid, setD), [nguoiDung.uid])
   const bayGio = useBayGio()
 
@@ -114,6 +115,8 @@ function BangTheoDoi({ nguoiDung }) {
         </section>
 
         <KhoiEcg uid={nguoiDung.uid} ds={d.ecg} bayGio={bayGio} />
+
+        <KhoiHuyetAp ds={d.huyetAp} bayGio={bayGio} />
 
         <p className="ghi-chu">
           SpO2 chưa được hiệu chuẩn. Điện tâm đồ là 1 chuyển đạo đo ở hai tay, chưa hiệu chuẩn biên độ theo mV. Nhiệt độ là nhiệt độ da cổ tay, thấp hơn thân nhiệt khoảng 3 đến 4 °C.

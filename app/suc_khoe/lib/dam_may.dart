@@ -76,6 +76,8 @@ class DamMay {
   final List<Map<String, Object?>> _canhBaoCho = [];
   final List<(BanGhiEcg, KetQuaEcg)> _ecgCho = [];
   static const soEcgChoToiDa = 5; // moi lan ~20 KB, mat mang lau thi bo lan cu nhat
+  final List<Map<String, Object?>> _haCho = []; // ket qua huyet ap cho gui (huyet_ap.dart: huyetApJson)
+  static const soHaChoToiDa = 20;
 
   DamMay({http.Client? client, DateTime Function()? bayGio})
       : _http = client ?? http.Client(),
@@ -175,6 +177,7 @@ class DamMay {
     }
     if (_canhBaoCho.isNotEmpty) viec.add(_guiCanhBaoCho);
     if (_ecgCho.isNotEmpty) viec.add(_guiEcgCho);
+    if (_haCho.isNotEmpty) viec.add(_guiHuyetApCho);
     for (final v in viec) {
       await _thu(v);
     }
@@ -217,6 +220,26 @@ class DamMay {
       await _ghi('PUT', 'ecgSong/$khoa', ecgSongJson(e, k));
       await _ghi('PUT', 'ecg/$khoa', ecgTomTatJson(e, k));
       _ecgCho.removeAt(0);
+    }
+  }
+
+  /// Tai 1 ket qua huyet ap (uoc luong PAT) len Firebase: /nguoiDung/{uid}/huyetAp/{luc}.
+  /// Mat mang thi giu toi da [soHaChoToiDa] ket qua, gui lai khi co mang.
+  Future<void> nhanHuyetAp(Map<String, Object?> j) async {
+    if (!batDuoc) return;
+    _haCho.add(j);
+    while (_haCho.length > soHaChoToiDa) {
+      _haCho.removeAt(0);
+    }
+    await _thu(_guiHuyetApCho);
+  }
+
+  Future<void> _guiHuyetApCho() async {
+    while (_haCho.isNotEmpty) {
+      final j = _haCho.first;
+      // Khoa co dinh theo thoi diem do -> gui lai nhieu lan cung chi ghi de 1 muc.
+      await _ghi('PUT', 'huyetAp/${j['luc']}', j);
+      _haCho.removeAt(0);
     }
   }
 }

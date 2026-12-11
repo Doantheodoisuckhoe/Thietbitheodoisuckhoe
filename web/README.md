@@ -56,6 +56,8 @@ nguoiDung/{uid}/
   canhBao/{luc_ma}      { ma, ten, khanCap, giaTri, moTa, soTinDaGui, soNguoiThan, viDo, kinhDo, luc }
   ecg/{luc}             { luc, soGiay, nhipTb, nhipThapNhat, nhipCaoNhat, soNhip, coTuotDienCuc, soMauThieu }
   ecgSong/{luc}         { luc, tanSo: 250, mau, dinhR }   mau: ADC 12 bit, uint16 little-endian, base64 (~20 KB/lần)
+  huyetAp/{luc}         { luc, loai: do|hieuChuan, tenNguoiDo, tamThu, tamTruong, nhip, patMs, soNhip, hieuChuan, ecgLuc }
+                        huyết áp ước lượng PAT (~250 byte/lần), xem docs/thiet-ke-huyet-ap-pat.md
 ```
 `luc` là mili giây tính từ 1/1/1970 (giờ chuẩn). Gói miễn phí Spark cho 1 GB lưu trữ, đủ khoảng vài năm số đo 1 phút/lần.
 Mỗi lần đo ECG tốn khoảng 20 KB, nên 1 GB chứa được hàng chục nghìn lần đo.

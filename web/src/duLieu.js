@@ -47,10 +47,11 @@ export const dangXuat = () => (cheDoDemo ? Promise.resolve() : signOut(auth))
  * Nghe du lieu cua mot tai khoan. Goi capNhat({thongTin, hienTai, soDo, canhBao, ecg, loi}) moi khi doi.
  * soDo: 24 gio gan nhat, cu truoc. canhBao: 50 canh bao gan nhat, moi truoc.
  * ecg: tom tat 20 lan do ECG gan nhat, moi truoc (song tai rieng bang taiSongEcg khi bam xem).
+ * huyetAp: 20 lan do / hieu chuan huyet ap (uoc luong PAT) gan nhat, moi truoc.
  */
 export function theoDoiDuLieu(uid, capNhat) {
   if (cheDoDemo) return theoDoiDemo(capNhat)
-  const trangThai = { thongTin: null, hienTai: null, soDo: [], canhBao: [], ecg: [], loi: null, daTai: false }
+  const trangThai = { thongTin: null, hienTai: null, soDo: [], canhBao: [], ecg: [], huyetAp: [], loi: null, daTai: false }
   const goc = `nguoiDung/${uid}`
   const loi = (e) => capNhat({ ...Object.assign(trangThai, { loi: `Không đọc được dữ liệu: ${e.message}` }) })
   const nghe = (q, gan) =>
@@ -69,6 +70,8 @@ export function theoDoiDuLieu(uid, capNhat) {
       (v) => (trangThai.canhBao = thanhMang(v, true))),
     nghe(query(ref(db, `${goc}/ecg`), orderByChild('luc'), limitToLast(20)),
       (v) => (trangThai.ecg = thanhMang(v, true))),
+    nghe(query(ref(db, `${goc}/huyetAp`), orderByChild('luc'), limitToLast(20)),
+      (v) => (trangThai.huyetAp = thanhMang(v, true))),
   ]
   return () => huy.forEach((h) => h())
 }
@@ -122,6 +125,11 @@ function taoDemo(bayGio) {
       { luc: bayGio - 3 * 24 * 60 * PHUT, ma: 1, ten: 'SOS', khanCap: true, moTa: '', soTinDaGui: 2, soNguoiThan: 2, viDo: null, kinhDo: null },
     ],
     ecg: ECG_DEMO,
+    huyetAp: [
+      { luc: MOC_DEMO - 2 * 60 * PHUT, loai: 'do', tenNguoiDo: 'Bà Hằng', tamThu: 132, tamTruong: 84, nhip: 76, patMs: 236.5, soNhip: 31 },
+      { luc: MOC_DEMO - 2 * 60 * PHUT - 3 * PHUT, loai: 'hieuChuan', tenNguoiDo: 'Bà Hằng', tamThu: 128, tamTruong: 82, nhip: 74, patMs: 241.2, soNhip: 30 },
+      { luc: MOC_DEMO - 27 * 60 * PHUT, loai: 'do', tenNguoiDo: 'Bà Hằng', tamThu: 124, tamTruong: 80, nhip: 64, patMs: 247.8, soNhip: 28 },
+    ],
     loi: null,
     daTai: true,
   }

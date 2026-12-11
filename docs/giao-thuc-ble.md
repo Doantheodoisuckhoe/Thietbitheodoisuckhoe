@@ -26,8 +26,10 @@ Tài liệu cho người làm app (SV2). Firmware tương ứng: `firmware/ble_s
 |---|---|---|---|---|
 | Riêng `4b3a0001-…` | **Số đo** | `4b3a0002-8f6e-4c2a-9d1b-3e5f7a9c0b1d` | Read, Notify | 10 byte, mỗi giây 1 lần |
 | | **Cảnh báo** | `4b3a0003-8f6e-4c2a-9d1b-3e5f7a9c0b1d` | Read, Notify | 4 byte, khi có cảnh báo (gửi lại mỗi 5 giây đến khi xác nhận) |
-| | **Lệnh** | `4b3a0004-8f6e-4c2a-9d1b-3e5f7a9c0b1d` | Write, Write without response | 1–5 byte, app gửi xuống |
+| | **Lệnh** | `4b3a0004-8f6e-4c2a-9d1b-3e5f7a9c0b1d` | Write, Write without response | 1–5 byte, app gửi xuống (bảng Lệnh bên dưới) |
 | | **ECG** | `4b3a0005-8f6e-4c2a-9d1b-3e5f7a9c0b1d` | Notify | gói sóng điện tim khi đang đo 30 giây (từ 28/10/2026) |
+| | **PPG** | `4b3a0006-8f6e-4c2a-9d1b-3e5f7a9c0b1d` | Notify | mẫu hồng ngoại kèm mốc thời gian khi đang đo ECG, để app tính huyết áp (firmware 1.3, 28/11/2026) |
+| | **Kết quả huyết áp** | `4b3a0007-8f6e-4c2a-9d1b-3e5f7a9c0b1d` | Write, Write without response | 4 byte, app ghi xuống để đồng hồ hiện (firmware 1.3) |
 | Heart Rate chuẩn `0x180D` | Heart Rate Measurement `0x2A37` | | Notify | nhịp tim, để thử bằng nRF Connect |
 | Battery chuẩn `0x180F` | Battery Level `0x2A19` | | Read, Notify | % pin |
 | Device Information `0x180A` | | | Read | tên hãng, model |
@@ -82,6 +84,7 @@ SOS/té ngã được ghi đè lên cảnh báo chỉ số đang chờ, ngược
 | `03` | Bắt đầu đo ECG 30 giây (chỉ chạy khi app đã bật notify ở đặc tính ECG) |
 | `04` | Dừng đo ECG giữa chừng |
 | `05 t0 t1 t2 t3` | Đặt giờ: số giây từ 01/01/2000 00:00 **theo giờ địa phương** (uint32 little-endian). App gửi mỗi lần kết nối. Đồng hồ không có pin RTC riêng: mất nguồn thì hiện `--:--` cho tới lần kết nối sau |
+| `06 ss` | Thời gian sáng màn hình: bấm nhanh nút thì màn sáng `ss` giây rồi tự tắt (`ss` = 5…60, app cho chọn 5/10/20/30/60; ngoài khoảng thì bỏ qua). Mặc định 10 giây. Không lưu flash: app gửi lại mỗi lần kết nối, ngay sau lệnh `05`. Áp dụng từ lần bật màn sau. Màn board v3 không có chân BLK nên không chỉnh được độ sáng. Firmware 1.4 (sketch `ble_suc_khoe_huyet_ap`, 06/12/2026); firmware cũ bỏ qua |
 
 Ví dụ đặt giờ 30/10/2026 12:34:56: 846 678 896 giây = 0x32774B70 → ghi `05 70 4B 77 32`.
 
@@ -109,6 +112,42 @@ Ví dụ: `0C 00 01 02 D0 07 DA 07` → gói số 12, có tuột điện cực, 
 App tính nhịp tim từ sóng (`app/suc_khoe/lib/ecg.dart`, bản Python `algorithm/ecg/phan_tich_ecg.py`):
 lọc trung bình 5 mẫu (bỏ nhiễu 50 Hz), trừ trung bình 0,6 giây (bỏ trôi nền), rồi Pan-Tompkins rút gọn
 (đạo hàm, bình phương, tích phân 150 ms, ngưỡng 0,3 × phân vị 98 %) để tìm đỉnh R; nhịp = 60 / trung vị R-R.
+
+## Huyết áp ước lượng (PAT, firmware 1.3 – sketch `ble_suc_khoe_huyet_ap`, từ 28/11/2026)
+
+Đồng hồ không tự tính huyết áp. Trong lần đo ECG 30 giây (lệnh `03`), nếu app đã bật notify ở đặc tính **PPG**,
+đồng hồ gửi thêm từng mẫu hồng ngoại (IR) của MAX30102 kèm **thời điểm đọc mẫu** tính bằng µs từ lúc bắt đầu đo
+ECG. Thời điểm này lấy từ cùng TIMER4 với mẫu ECG: mẫu ECG thứ k (0, 1, 2…) được lấy ở (k + 1) × 4000 µs.
+App tìm đỉnh R và chân sóng mạch, tính PAT, đổi ra huyết áp theo hiệu chuẩn của từng người (máy bắp tay),
+rồi ghi kết quả xuống đặc tính **Kết quả huyết áp** để đồng hồ hiện 10 giây.
+Thiết kế và thuật toán: `docs/thiet-ke-huyet-ap-pat.md`.
+
+### PPG (Notify)
+
+| Byte | Kiểu | Ý nghĩa |
+|---|---|---|
+| 0–1 | uint16 | số gói 0, 1, 2… trong một lần đo |
+| 2 | uint8 | số mẫu PPG bị bỏ vì bộ đệm đầy, cộng dồn từ đầu lần đo (tối đa 255) |
+| 3 | uint8 | n = số mẫu trong gói |
+| 4… | n × 7 byte | uint32 thời điểm đọc (µs) + uint24 IR (18 bit) |
+
+- MTU 247: tối đa 34 mẫu/gói. MTU 23: 2 mẫu/gói. Khoảng 100 mẫu/giây, gửi mỗi 20 mẫu hoặc 250 ms.
+- Thời điểm là lúc firmware **đọc** mẫu từ FIFO, trễ hơn lúc cảm biến lấy mẫu 0–10 ms (đôi khi hơn nếu vòng lặp
+  chậm, khi đó nhiều mẫu có cùng thời điểm). App tự căn lại theo đường bao dưới.
+- Ví dụ: `05 00 00 01 40 42 0F 00 01 86 01` → gói số 5, không mất mẫu, 1 mẫu: thời điểm 0x000F4240 = 1 000 000 µs,
+  IR 0x018601 = 99 841.
+
+### Kết quả huyết áp (Write)
+
+| Byte | Kiểu | Ý nghĩa |
+|---|---|---|
+| 0 | uint8 | loại: `1` = kết quả đo, `2` = đã hiệu chuẩn, `0` = không đo được |
+| 1 | uint8 | tâm thu, mmHg |
+| 2 | uint8 | tâm trương, mmHg |
+| 3 | uint8 | nhịp tim lần/phút, `0` = không có |
+
+Ví dụ: `01 76 4C 48` → đồng hồ hiện "HUYET AP 118/76 mmHg, Nhip 72 - uoc luong" trong 10 giây.
+Té ngã, cảnh báo và màn "đã báo" vẫn được ưu tiên hiện trước.
 
 ## Việc app cần làm khi nhận cảnh báo
 

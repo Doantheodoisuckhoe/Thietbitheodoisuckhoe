@@ -119,6 +119,17 @@ List<int> lenhDatGio(DateTime luc) {
   return [5, giay & 0xFF, (giay >> 8) & 0xFF, (giay >> 16) & 0xFF, (giay >> 24) & 0xFF];
 }
 
+/// Thoi gian sang man hinh dong ho (giay) cho nguoi dung chon. Man board v3 khong co chan BLK
+/// nen khong chinh duoc do sang, chi chinh duoc bam nut thi man sang bao lau roi tu tat.
+const thoiGianSangChoChon = [5, 10, 20, 30, 60];
+const thoiGianSangMacDinh = 10;
+
+/// 06 + so giay (5..60). App gui moi lan ket noi va khi nguoi dung doi; firmware tu 1.4, ban cu bo qua.
+List<int> lenhThoiGianSang(int giay) {
+  if (giay < 5 || giay > 60) throw ArgumentError.value(giay, 'giay', 'phai tu 5 den 60');
+  return [6, giay];
+}
+
 /// ECG: dong ho lay mau 250 lan/giay trong 30 giay.
 const tanSoEcg = 250;
 const soGiayEcg = 30;

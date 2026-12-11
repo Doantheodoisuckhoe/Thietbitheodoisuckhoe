@@ -6,7 +6,8 @@
         ".write": "auth != null && auth.uid === $uid",
         "soDo": { ".indexOn": ["luc"] },
         "canhBao": { ".indexOn": ["luc"] },
-        "ecg": { ".indexOn": ["luc"] }
+        "ecg": { ".indexOn": ["luc"] },
+        "huyetAp": { ".indexOn": ["luc"] }
       }
     }
   }
